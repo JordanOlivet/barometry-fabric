@@ -1,5 +1,7 @@
 package dev.ianaduarte.barometry;
 
+import dev.ianaduarte.barometry.compat.FarfieldCompat;
+import net.fabricmc.api.EnvType;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
@@ -15,6 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 public class Barometry implements ModInitializer {
 	public static final String MOD_ID = "barometry";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+	public static final boolean FARFIELD = FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT && FabricLoader.getInstance().isModLoaded("farfield");
 	
 	public static final ResourceLocation CLEAN_CLOUDS_LOCATION = getLocation("textures/environment/clouds_clean.png");
 	public static final ResourceLocation CLEAR_CLEAN_CLOUDS_LOCATION = getLocation("textures/environment/clouds_clear_clean.png");
@@ -92,5 +95,6 @@ public class Barometry implements ModInitializer {
 		FabricLoader.getInstance().getModContainer(MOD_ID).ifPresent(modContainer -> {
 			ResourceManagerHelper.registerBuiltinResourcePack(getLocation("shader_patch"), modContainer, ResourcePackActivationType.DEFAULT_ENABLED);
 		});
+		if(FARFIELD) FarfieldCompat.init();
 	}
 }

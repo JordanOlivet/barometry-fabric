@@ -4,6 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import dev.ianaduarte.barometry.Barometry;
 import dev.ianaduarte.barometry.ProjectionGetter;
+import dev.ianaduarte.barometry.compat.FarfieldCompat;
 import net.minecraft.client.CloudStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -75,6 +76,7 @@ public abstract class LevelRendererMixin {
 		renderType.setupRenderState();
 		
 		ShaderInstance shaderInstance = RenderSystem.getShader();
+		if(Barometry.FARFIELD) FarfieldCompat.apply(shaderInstance);
 		Matrix4f extendedFarplane = ((ProjectionGetter)this.minecraft.gameRenderer).getProjectionMatrix(10_000, partialTick);
 		Vector4f color = Barometry.getCloudColor(level, partialTick);
 		float forecast = this.level.getRainLevel(partialTick) + this.level.getThunderLevel(partialTick);
